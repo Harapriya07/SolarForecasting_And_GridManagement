@@ -1,0 +1,1 @@
+timestamp,feeder_id,bus_id,pv_scenario_kwp,consumption_scenario,condition,load_kw,pv_generation_kw,net_injection_kw,p_downstream_kw,q_downstream_kvar,voltage_v_ll,voltage_pu,voltage_deviation_pct,risk_classification,event_type,risk_transition,event_id,prev_risk
