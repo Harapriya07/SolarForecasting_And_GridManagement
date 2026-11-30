@@ -9,32 +9,32 @@ import pandas as pd
 from fastapi import HTTPException
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_PHASE_ROOT = Path(r"C:\Users\HARAPRIYA\Downloads\SolarForecast")
+DEFAULT_PHASE_ROOT = Path(__file__).resolve().parents[3]
 CHUNK_SIZE = 100_000
 MAX_LIMIT = 1000
 
 REQUIRED_FILES = {
-    "phase08_generation": ("phase_08_feeder_aggregation/data/output/feeder_generation_timeseries.csv",),
-    "phase08_consumption": ("phase_08_feeder_aggregation/data/output/feeder_consumption_timeseries.csv",),
-    "phase08_injection": ("phase_08_feeder_aggregation/data/output/feeder_injection_timeseries.csv",),
-    "phase08_variability": ("phase_08_feeder_aggregation/data/output/feeder_variability_metrics.csv",),
-    "phase08_status": ("phase_08_feeder_aggregation/data/output/feeder_status_summary.csv",),
+    "phase08_generation": ("feeder_aggregation/data/output/feeder_generation_timeseries.csv",),
+    "phase08_consumption": ("feeder_aggregation/data/output/feeder_consumption_timeseries.csv",),
+    "phase08_injection": ("feeder_aggregation/data/output/feeder_injection_timeseries.csv",),
+    "phase08_variability": ("feeder_aggregation/data/output/feeder_variability_metrics.csv",),
+    "phase08_status": ("feeder_aggregation/data/output/feeder_status_summary.csv",),
     "phase09_attenuation": (
-    "phase_09_cloud_transient_simulation/data/output/cloud_attenuation_timeseries.csv",),
-    "phase09_injection": ("phase_09_cloud_transient_simulation/data/output/cloud_adjusted_injection_timeseries.csv",),
-    "phase09_events": ("phase_09_cloud_transient_simulation/data/output/cloud_event_registry.csv",),
-    "phase09_impact": ("phase_09_cloud_transient_simulation/data/output/cloud_event_impact_summary.csv",),
-    "phase09_metrics": ("phase_09_cloud_transient_simulation/data/output/cloud_transient_variability_metrics.csv",),
-    "phase10_timeseries": ("phase_10_voltage_risk_estimation/data/output/voltage_estimation_timeseries.csv",),
-    "phase10_events": ("phase_10_voltage_risk_estimation/data/output/voltage_risk_event_log.csv",),
-    "phase10_metrics": ("phase_10_voltage_risk_estimation/data/output/voltage_risk_metrics.csv",),
-    "phase10_sensitivity": ("phase_10_voltage_risk_estimation/data/output/voltage_sensitivity_results.csv",),
-    "phase11_candidates": ("phase_11_grid_action_simulation/data/output/candidate_action_evaluations.csv",),
-    "phase11_selected": ("phase_11_grid_action_simulation/data/output/selected_grid_actions.csv",),
-    "phase11_impact": ("phase_11_grid_action_simulation/data/output/action_impact_summary.csv",),
-    "phase11_battery": ("phase_11_grid_action_simulation/data/output/battery_soc_timeseries.csv",),
-    "phase11_violations": ("phase_11_grid_action_simulation/data/output/action_constraint_violations.csv",),
-    "phase11_conditions": ("phase_11_grid_action_simulation/data/output/detected_operating_conditions.csv",),
+    "cloud_transient_simulation/data/output/cloud_attenuation_timeseries.csv",),
+    "phase09_injection": ("cloud_transient_simulation/data/output/cloud_adjusted_injection_timeseries.csv",),
+    "phase09_events": ("cloud_transient_simulation/data/output/cloud_event_registry.csv",),
+    "phase09_impact": ("cloud_transient_simulation/data/output/cloud_event_impact_summary.csv",),
+    "phase09_metrics": ("cloud_transient_simulation/data/output/cloud_transient_variability_metrics.csv",),
+    "phase10_timeseries": ("voltage_risk_estimation/data/output/voltage_estimation_timeseries.csv",),
+    "phase10_events": ("voltage_risk_estimation/data/output/voltage_risk_event_log.csv",),
+    "phase10_metrics": ("voltage_risk_estimation/data/output/voltage_risk_metrics.csv",),
+    "phase10_sensitivity": ("voltage_risk_estimation/data/output/voltage_sensitivity_results.csv",),
+    "phase11_candidates": ("grid_action_simulation/data/output/candidate_action_evaluations.csv",),
+    "phase11_selected": ("grid_action_simulation/data/output/selected_grid_actions.csv",),
+    "phase11_impact": ("grid_action_simulation/data/output/action_impact_summary.csv",),
+    "phase11_battery": ("grid_action_simulation/data/output/battery_soc_timeseries.csv",),
+    "phase11_violations": ("grid_action_simulation/data/output/action_constraint_violations.csv",),
+    "phase11_conditions": ("grid_action_simulation/data/output/detected_operating_conditions.csv",),
 }
 
 def data_root() -> Path:
@@ -44,8 +44,13 @@ def data_root() -> Path:
 def resolve_file(key: str) -> Path:
     rel = REQUIRED_FILES[key][0]
     path = data_root() / rel
-    if not path.exists():
-        raise HTTPException(status_code=503, detail=f"Required simulation output is unavailable: {rel}")
+    # Support compressed CSVs (for example, candidate_action_evaluations.csv.gz).
+    if not path.is_file() and path.suffix == ".csv":
+        compressed_path = path.with_suffix(path.suffix + ".gz")
+        if compressed_path.is_file():
+            path = compressed_path
+    if not path.is_file():
+        raise HTTPException(status_code=503, detail=f"Required simulation output is unavailable: {rel} (or its .gz version)")
     if not path.is_file():
         raise HTTPException(status_code=503, detail=f"Simulation output path is not a file: {rel}")
     return path
@@ -155,4 +160,8 @@ def _json_safe(records):
 
 def available_files() -> dict[str, bool]:
     root = data_root()
-    return {key: (root / rel[0]).exists() for key, rel in REQUIRED_FILES.items()}
+    result = {}
+    for key, rel in REQUIRED_FILES.items():
+        path = root / rel[0]
+        result[key] = path.is_file() or path.with_suffix(path.suffix + ".gz").is_file()
+    return result

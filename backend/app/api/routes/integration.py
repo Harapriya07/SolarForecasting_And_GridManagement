@@ -33,7 +33,7 @@ def feeder_registry():
     # Return the dedicated registry; do not infer installed capacity from scenario timeseries.
     from app.services.phase_outputs import _json_safe
     import pandas as pd
-    path = data_root() / "phase_08_feeder_aggregation/data/output/feeder_rooftop_registry.csv"
+    path = data_root() / "feeder_aggregation/data/output/feeder_rooftop_registry.csv"
     if not path.exists():
         return {"rows": [], "limit": 500, "offset": 0, "count": 0}
     df = pd.read_csv(path)
