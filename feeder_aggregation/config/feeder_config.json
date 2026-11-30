@@ -1,0 +1,124 @@
+{
+  "metadata": {
+    "description": "Illustrative feeder-level rooftop PV simulation configuration for SolarGrid Phase 08.",
+    "geography": "Bhubaneswar urban-cluster simulation only",
+    "not_field_measurements": true
+  },
+  "engine": {
+    "reference_pv_capacity_kwp": 5.0,
+    "balance_tolerance_kwh": 0.05,
+    "selected_pv_capacity_scenarios_kwp": [
+      1.0,
+      5.0,
+      10.0
+    ],
+    "selected_consumption_scenarios": [
+      "LOW",
+      "MEDIUM",
+      "HIGH"
+    ],
+    "fallback_days": 14,
+    "fallback_start": "2025-01-01 00:00:00"
+  },
+  "consumption": {
+    "base_household_daily_kwh": 8.0,
+    "scenario_multipliers": {
+      "LOW": 0.75,
+      "MEDIUM": 1.0,
+      "HIGH": 1.3
+    },
+    "hourly_profile": [
+      0.016625103907,
+      0.014962593516,
+      0.014962593516,
+      0.016625103907,
+      0.018287614298,
+      0.02493765586,
+      0.041562759767,
+      0.054031587697,
+      0.045719035744,
+      0.037406483791,
+      0.033250207814,
+      0.033250207814,
+      0.037406483791,
+      0.041562759767,
+      0.045719035744,
+      0.049875311721,
+      0.058187863674,
+      0.070656691604,
+      0.083125519534,
+      0.078969243558,
+      0.066500415628,
+      0.054031587697,
+      0.037406483791,
+      0.02493765586
+    ]
+  },
+  "feeders": [
+    {
+      "feeder_id": "FDR-01",
+      "households": 60,
+      "rooftops": 20,
+      "adoption_factor": 0.9,
+      "capacity_distribution_kwp": [
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "feeder_id": "FDR-02",
+      "households": 75,
+      "rooftops": 25,
+      "adoption_factor": 0.8,
+      "capacity_distribution_kwp": [
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "feeder_id": "FDR-03",
+      "households": 50,
+      "rooftops": 15,
+      "adoption_factor": 0.7,
+      "capacity_distribution_kwp": [
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        5.0
+      ]
+    },
+    {
+      "feeder_id": "FDR-04",
+      "households": 90,
+      "rooftops": 30,
+      "adoption_factor": 0.6,
+      "capacity_distribution_kwp": [
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        5.0
+      ]
+    },
+    {
+      "feeder_id": "FDR-05",
+      "households": 40,
+      "rooftops": 10,
+      "adoption_factor": 0.5,
+      "capacity_distribution_kwp": [
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        5.0
+      ]
+    }
+  ]
+}

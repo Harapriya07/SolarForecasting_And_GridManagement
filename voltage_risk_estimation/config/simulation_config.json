@@ -1,0 +1,21 @@
+{
+  "phase09_output_dir": "../phase_09_cloud_transient_simulation/data/output",
+  "phase08_output_dir": "../phase_08_feeder_aggregation/data/output",
+  "timezone": "Asia/Kolkata",
+  "source_voltage_pu": 1.0,
+  "load_power_factor": 0.95,
+  "pv_power_factor": 1.0,
+  "pv_reactive_support_pu": 0.0,
+  "resolution_minutes": 5,
+  "strict_input_validation": true,
+  "sensitivity": {
+    "resistance_multiplier": [0.8, 1.0, 1.2],
+    "reactance_multiplier": [0.8, 1.0, 1.2],
+    "length_multiplier": [0.8, 1.0, 1.2],
+    "source_voltage_pu": [0.98, 1.0, 1.02],
+    "load_power_factor": [0.90, 0.95, 1.0],
+    "pv_power_factor": [0.95, 1.0],
+    "pv_penetration_multiplier": [0.8, 1.0, 1.2]
+  },
+  "max_sensitivity_rows": 50000
+}

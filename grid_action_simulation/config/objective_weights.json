@@ -1,0 +1,10 @@
+{
+  "voltage_deviation": 0.35,
+  "voltage_risk": 0.25,
+  "excess_export": 0.10,
+  "excess_import": 0.10,
+  "pv_curtailment": 0.08,
+  "battery_throughput": 0.05,
+  "battery_degradation": 0.04,
+  "action_complexity": 0.03
+}

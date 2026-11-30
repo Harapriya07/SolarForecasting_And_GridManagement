@@ -1,0 +1,13 @@
+{
+  "min_voltage_pu": 0.9,
+  "max_voltage_pu": 1.1,
+  "max_pv_curtailment_pct": 30.0,
+  "max_action_count_per_decision": 2,
+  "max_inverter_apparent_power_kva": 120.0,
+  "min_inverter_pf": 0.95,
+  "max_battery_charge_power_kw": 10.0,
+  "max_battery_discharge_power_kw": 10.0,
+  "balance_tolerance_kw": 0.01,
+  "hard_voltage_constraint": true,
+  "hard_action_limits": true
+}

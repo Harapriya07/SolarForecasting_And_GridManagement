@@ -1,0 +1,137 @@
+project:
+  name: TX-ELE-02
+  phase: phase_02_data_preprocessing
+  source_timezone: Asia/Kolkata
+  internal_timezone: UTC
+  reporting_timezone: Asia/Kolkata
+  interval: 1h
+paths:
+  input_dir: ../../phase_01_data_acquisition/data/raw
+  interim_dir: ../data/interim
+  processed_dir: ../data/processed
+  reports_dir: ../reports
+  visualizations_dir: ../visualizations
+  logs_dir: ../logs
+column_aliases:
+  timestamp:
+  - time
+  - timestamp
+  - datetime
+  - valid_time
+  - date_time
+  ghi_w_m2:
+  - shortwave_radiation
+  - ALLSKY_SFC_SW_DWN
+  - ghi
+  - global_horizontal_irradiance
+  dhi_w_m2:
+  - diffuse_radiation
+  - ALLSKY_SFC_SW_DIFF
+  - dhi
+  dni_w_m2:
+  - direct_normal_irradiance
+  - ALLSKY_SFC_SW_DNI
+  - dni
+  temperature_c:
+  - temperature_2m
+  - T2M
+  - temperature
+  - temp_c
+  relative_humidity_pct:
+  - relative_humidity_2m
+  - RH2M
+  - relative_humidity
+  - humidity
+  cloud_cover_pct:
+  - cloud_cover
+  - cloud_cover_percentage
+  wind_speed_ms:
+  - wind_speed_10m
+  - WS10M
+  - wind_speed
+  precipitation_mm:
+  - precipitation
+  - PRECTOTCORR
+  - precipitation_mm
+datasets:
+  nasa_power:
+    filename_contains: nasa_power
+    timestamp_timezone: UTC
+    classification: reanalysis_model_derived
+    units:
+      ghi_w_m2: Wh/m2_hourly_mean_equivalent
+      temperature_c: C
+      relative_humidity_pct: percent
+      wind_speed_ms: m/s
+      precipitation_mm: mm/hour
+  open_meteo_archive:
+    filename_contains: open_meteo_archive
+    timestamp_timezone: Asia/Kolkata
+    classification: reanalysis_model_derived
+    units:
+      ghi_w_m2: W/m2
+      dhi_w_m2: W/m2
+      dni_w_m2: W/m2
+      temperature_c: C
+      relative_humidity_pct: percent
+      cloud_cover_pct: percent
+      wind_speed_ms: m/s
+      precipitation_mm: mm
+  open_meteo_forecast:
+    filename_contains: open_meteo_forecast
+    timestamp_timezone: Asia/Kolkata
+    classification: forecast
+    units:
+      ghi_w_m2: W/m2
+      dhi_w_m2: W/m2
+      dni_w_m2: W/m2
+      temperature_c: C
+      relative_humidity_pct: percent
+      cloud_cover_pct: percent
+      wind_speed_ms: m/s
+      precipitation_mm: mm
+  nwic:
+    filename_contains: solar_rediation_tel_hr_odisha
+    timestamp_timezone: null
+    classification: telemetry_as_described_by_provider_timezone_unverified
+    units: {}
+quality:
+  physical_ranges:
+    ghi_w_m2:
+    - 0
+    - 1600
+    dhi_w_m2:
+    - 0
+    - 1600
+    dni_w_m2:
+    - 0
+    - 1600
+    temperature_c:
+    - -30
+    - 65
+    relative_humidity_pct:
+    - 0
+    - 100
+    cloud_cover_pct:
+    - 0
+    - 100
+    wind_speed_ms:
+    - 0
+    - 75
+    precipitation_mm:
+    - 0
+    - 1000
+  outlier_iqr_multiplier: 3.0
+  max_interpolation_gap_hours: 0
+features:
+  lag_hours:
+  - 1
+  - 2
+  - 3
+  - 24
+  rolling_windows_hours:
+  - 3
+  - 6
+  - 24
+  rolling_min_periods: 1
+  create_cyclical: true

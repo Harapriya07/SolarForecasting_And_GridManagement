@@ -1,0 +1,87 @@
+{
+  "model": {
+    "nominal_voltage_kv_ll": 11.0,
+    "source_voltage_pu": 1.0,
+    "source_impedance_ohm": {"r": 0.05, "x": 0.08},
+    "topology": "balanced_radial_linearized_distflow",
+    "phases": 3,
+    "notes": "All feeder and conductor parameters are hypothetical screening assumptions, not site data. R and X are per-phase conductor impedances in ohms per km."
+  },
+  "feeders": {
+    "FDR-01": {
+      "description": "Hypothetical urban radial feeder A",
+      "segments": [
+        {"from_bus": "SRC", "to_bus": "B1", "length_km": 0.40, "r_ohm_per_km": 0.25, "x_ohm_per_km": 0.30},
+        {"from_bus": "B1", "to_bus": "B2", "length_km": 0.55, "r_ohm_per_km": 0.25, "x_ohm_per_km": 0.30},
+        {"from_bus": "B2", "to_bus": "B3", "length_km": 0.70, "r_ohm_per_km": 0.25, "x_ohm_per_km": 0.30},
+        {"from_bus": "B3", "to_bus": "B4", "length_km": 0.80, "r_ohm_per_km": 0.25, "x_ohm_per_km": 0.30}
+      ],
+      "bus_allocation": {
+        "B1": {"load_fraction": 0.30, "pv_fraction": 0.20},
+        "B2": {"load_fraction": 0.25, "pv_fraction": 0.25},
+        "B3": {"load_fraction": 0.25, "pv_fraction": 0.25},
+        "B4": {"load_fraction": 0.20, "pv_fraction": 0.30}
+      }
+    },
+    "FDR-02": {
+      "description": "Hypothetical urban radial feeder B",
+      "segments": [
+        {"from_bus": "SRC", "to_bus": "B1", "length_km": 0.50, "r_ohm_per_km": 0.30, "x_ohm_per_km": 0.34},
+        {"from_bus": "B1", "to_bus": "B2", "length_km": 0.65, "r_ohm_per_km": 0.30, "x_ohm_per_km": 0.34},
+        {"from_bus": "B2", "to_bus": "B3", "length_km": 0.85, "r_ohm_per_km": 0.30, "x_ohm_per_km": 0.34},
+        {"from_bus": "B3", "to_bus": "B4", "length_km": 0.95, "r_ohm_per_km": 0.30, "x_ohm_per_km": 0.34}
+      ],
+      "bus_allocation": {
+        "B1": {"load_fraction": 0.25, "pv_fraction": 0.20},
+        "B2": {"load_fraction": 0.25, "pv_fraction": 0.25},
+        "B3": {"load_fraction": 0.25, "pv_fraction": 0.25},
+        "B4": {"load_fraction": 0.25, "pv_fraction": 0.30}
+      }
+    },
+    "FDR-03": {
+      "description": "Hypothetical urban radial feeder C",
+      "segments": [
+        {"from_bus": "SRC", "to_bus": "B1", "length_km": 0.35, "r_ohm_per_km": 0.22, "x_ohm_per_km": 0.28},
+        {"from_bus": "B1", "to_bus": "B2", "length_km": 0.50, "r_ohm_per_km": 0.22, "x_ohm_per_km": 0.28},
+        {"from_bus": "B2", "to_bus": "B3", "length_km": 0.75, "r_ohm_per_km": 0.22, "x_ohm_per_km": 0.28},
+        {"from_bus": "B3", "to_bus": "B4", "length_km": 0.65, "r_ohm_per_km": 0.22, "x_ohm_per_km": 0.28}
+      ],
+      "bus_allocation": {
+        "B1": {"load_fraction": 0.35, "pv_fraction": 0.25},
+        "B2": {"load_fraction": 0.25, "pv_fraction": 0.25},
+        "B3": {"load_fraction": 0.20, "pv_fraction": 0.25},
+        "B4": {"load_fraction": 0.20, "pv_fraction": 0.25}
+      }
+    },
+    "FDR-04": {
+      "description": "Hypothetical urban radial feeder D",
+      "segments": [
+        {"from_bus": "SRC", "to_bus": "B1", "length_km": 0.60, "r_ohm_per_km": 0.34, "x_ohm_per_km": 0.38},
+        {"from_bus": "B1", "to_bus": "B2", "length_km": 0.75, "r_ohm_per_km": 0.34, "x_ohm_per_km": 0.38},
+        {"from_bus": "B2", "to_bus": "B3", "length_km": 0.90, "r_ohm_per_km": 0.34, "x_ohm_per_km": 0.38},
+        {"from_bus": "B3", "to_bus": "B4", "length_km": 1.00, "r_ohm_per_km": 0.34, "x_ohm_per_km": 0.38}
+      ],
+      "bus_allocation": {
+        "B1": {"load_fraction": 0.20, "pv_fraction": 0.20},
+        "B2": {"load_fraction": 0.25, "pv_fraction": 0.25},
+        "B3": {"load_fraction": 0.25, "pv_fraction": 0.25},
+        "B4": {"load_fraction": 0.30, "pv_fraction": 0.30}
+      }
+    },
+    "FDR-05": {
+      "description": "Hypothetical urban radial feeder E",
+      "segments": [
+        {"from_bus": "SRC", "to_bus": "B1", "length_km": 0.45, "r_ohm_per_km": 0.28, "x_ohm_per_km": 0.32},
+        {"from_bus": "B1", "to_bus": "B2", "length_km": 0.60, "r_ohm_per_km": 0.28, "x_ohm_per_km": 0.32},
+        {"from_bus": "B2", "to_bus": "B3", "length_km": 0.70, "r_ohm_per_km": 0.28, "x_ohm_per_km": 0.32},
+        {"from_bus": "B3", "to_bus": "B4", "length_km": 0.75, "r_ohm_per_km": 0.28, "x_ohm_per_km": 0.32}
+      ],
+      "bus_allocation": {
+        "B1": {"load_fraction": 0.30, "pv_fraction": 0.20},
+        "B2": {"load_fraction": 0.25, "pv_fraction": 0.25},
+        "B3": {"load_fraction": 0.25, "pv_fraction": 0.25},
+        "B4": {"load_fraction": 0.20, "pv_fraction": 0.30}
+      }
+    }
+  }
+}

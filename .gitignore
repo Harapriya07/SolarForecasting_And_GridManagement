@@ -1,0 +1,144 @@
+# ============================================================
+# Python
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ============================================================
+# Environment / Secrets
+# ============================================================
+
+.env
+.env.*
+!.env.example
+
+# ============================================================
+# Node / React / Vite
+# ============================================================
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vite
+.vite/
+dist/
+
+# ============================================================
+# IDE / Editors
+# ============================================================
+
+.vscode/
+.idea/
+*.iml
+
+# ============================================================
+# OS
+# ============================================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# Logs
+# ============================================================
+
+*.log
+logs/
+
+# ============================================================
+# Temporary files
+# ============================================================
+
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# ============================================================
+# Generated Phase Outputs
+# ============================================================
+
+# Do NOT commit generated simulation outputs by default.
+# Keep source code, tests, configs, and documentation in Git.
+
+phase_08_feeder_aggregation/data/output/*
+phase_09_cloud_transient_simulation/data/output/*
+phase_10_voltage_risk_estimation/data/output/*
+phase_11_grid_action_simulation/data/output/*
+
+# Keep output directory structure
+!phase_08_feeder_aggregation/data/output/.gitkeep
+!phase_09_cloud_transient_simulation/data/output/.gitkeep
+!phase_10_voltage_risk_estimation/data/output/.gitkeep
+!phase_11_grid_action_simulation/data/output/.gitkeep
+
+# ============================================================
+# Generated plots
+# ============================================================
+
+*.png
+*.jpg
+*.jpeg
+
+# ============================================================
+# Local databases
+# ============================================================
+
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================================
+# Coverage / reports generated locally
+# ============================================================
+
+coverage.xml
+junit.xml
+
+# ============================================================
+# Archives
+# ============================================================
+
+*.zip
+*.tar
+*.tar.gz
+
+# ============================================================
+# Local scratch / temporary integration files
+# ============================================================
+
+tmp/
+temp/
+scratch/

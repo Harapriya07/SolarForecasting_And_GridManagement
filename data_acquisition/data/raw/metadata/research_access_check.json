@@ -1,0 +1,29 @@
+{
+  "checked_at_utc": "2026-11-28T14:30:00Z",
+  "status": "research_checked_no_raw_files_acquired_in_this_execution",
+  "attempts": [
+    {
+      "source": "NWIC Odisha Solar Radiation Telemetry 2021-2025 CSV",
+      "landing_page": "https://nwdp.nwic.gov.in/en/dataset/solar-radiation-telemetry-hourly-odisha",
+      "resource_url": "https://nwdp.nwic.gov.in/en/dataset/cb84cd7d-e6fb-47bb-b827-c120178d9097/resource/568a4313-f449-4147-ac5d-8b2a2d76eb81/download/solar_rediation_tel_hr_odisha_od_2021_2025.csv",
+      "landing_page_verified": true,
+      "resource_metadata": "CSV; License label Other (Open); last updated 2026-01-24 on resource page",
+      "raw_downloaded": false,
+      "reason": "The web retrieval channel rejected the CSV response content type and the execution environment download attempt failed. User-side pipeline can retry."
+    },
+    {
+      "source": "NASA POWER hourly API",
+      "endpoint": "https://power.larc.nasa.gov/api/temporal/hourly/point",
+      "api_documentation_verified": true,
+      "raw_downloaded": false,
+      "reason": "API payload URL could not be opened by the current execution channel; no local file was created."
+    },
+    {
+      "source": "Open-Meteo archive and forecast APIs",
+      "api_documentation_verified": true,
+      "raw_downloaded": false,
+      "reason": "API payload URLs could not be opened by the current execution channel; no local file was created."
+    }
+  ],
+  "integrity_note": "No placeholder, synthetic, or fabricated raw dataset was created."
+}

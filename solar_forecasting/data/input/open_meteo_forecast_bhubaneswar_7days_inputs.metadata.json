@@ -1,0 +1,9 @@
+{
+  "retrieved_at_utc": "2026-11-29T09:58:31.210906+00:00",
+  "source_url": "https://api.open-meteo.com/v1/forecast?latitude=20.30126&longitude=85.81658&hourly=shortwave_radiation%2Cdiffuse_radiation%2Cdirect_normal_irradiance%2Ctemperature_2m%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m%2Cprecipitation&timezone=UTC&wind_speed_unit=ms&forecast_days=3",
+  "latitude": 20.281195,
+  "longitude": 85.843376,
+  "timezone": "GMT",
+  "rows_saved": 62,
+  "classification": "forecast; model-derived forecast product"
+}

@@ -1,0 +1,22 @@
+{
+  "provider": "NASA Langley Research Center",
+  "source_url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=ALLSKY_SFC_SW_DWN%2CT2M%2CRH2M%2CWS10M%2CPRECTOTCORR&community=RE&longitude=85.81658&latitude=20.30126&start=20240101&end=20241231&format=CSV&time-standard=UTC",
+  "query_parameters": {
+    "parameters": "ALLSKY_SFC_SW_DWN,T2M,RH2M,WS10M,PRECTOTCORR",
+    "community": "RE",
+    "longitude": 85.81658,
+    "latitude": 20.30126,
+    "start": "20240101",
+    "end": "20241231",
+    "format": "CSV",
+    "time-standard": "UTC"
+  },
+  "retrieved_at_utc": "2026-11-28T14:47:53.982576+00:00",
+  "http_status": 200,
+  "content_type": "text/csv",
+  "bytes": 343595,
+  "sha256": "08801db2043c630ff2f918ae66ded256c48a461d541cbce520823c83600d6944",
+  "classification": "reanalysis_model_derived",
+  "raw_file": "data/raw/weather/nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31.csv",
+  "notes": "Raw hourly POWER response. Preserve returned header/metadata and verify units before analysis."
+}

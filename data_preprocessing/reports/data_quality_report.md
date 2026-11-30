@@ -1,0 +1,25 @@
+# Data Quality Report
+
+- Historical weather files standardized: 2
+- Forecast files standardized separately: 1
+- NWIC files profiled but excluded from UTC alignment: 1
+- Detailed row/column/dtype/missingness and timestamp profiles are recorded in `source_data_profile.md` and `source_metadata.json`.
+- Missing values are preserved; no interpolation or imputation is applied.
+- Physical-range violations are nulled in modelling columns while original invalid values and flags are retained.
+- Statistical IQR outliers are flagged only; they are not deleted.
+- Exact duplicate rows and conflicting timestamps are counted in source-level cleaning metadata.
+- NWIC: 414,736 rows; 27 stations across 18 districts; 185,990 rows belong to 92,995 duplicated station/timestamp groups (92,392 same-value groups; 603 conflicting groups); 0 timestamp parse failures.
+- NWIC radiation range: 0.0–1188.0 W/m²; negative=0; above 1600=0.
+- NWIC source-labelled period differs from observed records: native timestamps span 2023-02-19 17:00:00 to 2025-12-31 23:00:00. Nearest listed Khordha station candidates: [{'Station': 'Malaguni Bridge/ Mandakini Barrage', 'Latitude': 20.025355, 'Longitude': 85.521241, 'approx_distance_km_from_weather_query_point': 43.52}].
+- nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31.csv: 8784 input rows; 0 exact duplicate rows removed; 0 conflicting timestamp rows excluded; 0 invalid timestamp rows removed; 8784 retained.
+- open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31.json: 8784 input rows; 0 exact duplicate rows removed; 0 conflicting timestamp rows excluded; 0 invalid timestamp rows removed; 8784 retained.
+- open_meteo_forecast_bhubaneswar_7days.json: 168 input rows; 0 exact duplicate rows removed; 0 conflicting timestamp rows excluded; 0 invalid timestamp rows removed; 168 retained.
+- nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31.csv timestamp QA: rows=8784; null timestamps=0; duplicate timestamp rows=0; median interval=0 days 01:00:00; irregular intervals=0.
+- nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31.csv variable missingness: ghi_w_m2=0.000%, temperature_c=0.000%, relative_humidity_pct=0.000%, wind_speed_ms=0.000%, precipitation_mm=0.000%
+- open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31.json timestamp QA: rows=8784; null timestamps=0; duplicate timestamp rows=0; median interval=0 days 01:00:00; irregular intervals=0.
+- open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31.json variable missingness: ghi_w_m2=0.000%, dhi_w_m2=0.000%, dni_w_m2=0.000%, temperature_c=0.000%, relative_humidity_pct=0.000%, cloud_cover_pct=0.000%, wind_speed_ms=0.000%, precipitation_mm=0.000%
+- open_meteo_forecast_bhubaneswar_7days.json timestamp QA: rows=168; null timestamps=0; duplicate timestamp rows=0; median interval=0 days 01:00:00; irregular intervals=0.
+- open_meteo_forecast_bhubaneswar_7days.json variable missingness: ghi_w_m2=0.000%, dhi_w_m2=0.000%, dni_w_m2=0.000%, temperature_c=0.000%, relative_humidity_pct=0.000%, cloud_cover_pct=0.000%, wind_speed_ms=0.000%, precipitation_mm=0.000%
+- nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31.csv outlier summary: 636 statistical IQR flags retained; 0 physical-range violations flagged.
+- open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31.json outlier summary: 1818 statistical IQR flags retained; 0 physical-range violations flagged.
+- open_meteo_forecast_bhubaneswar_7days.json outlier summary: 0 statistical IQR flags retained; 0 physical-range violations flagged.

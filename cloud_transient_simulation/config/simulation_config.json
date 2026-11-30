@@ -1,0 +1,43 @@
+{
+  "phase08_output_dir": "../phase_08_feeder_aggregation/data/output",
+  "simulation_date": "2024-06-15",
+  "timezone": "Asia/Kolkata",
+  "resolution_minutes": 5,
+  "window_hours": 24,
+  "balance_tolerance_kw": 0.05,
+  "cloud_seed": 20260901,
+  "output_decimals": 6,
+  "strict_input_validation": true,
+  "scenario_selection": {
+    "pv_capacity_scenarios_kwp": [
+      1.0,
+      5.0,
+      10.0
+    ],
+    "consumption_scenarios": [
+      "LOW",
+      "MEDIUM",
+      "HIGH"
+    ]
+  },
+  "cloud_model": {
+    "intensity_parameters": {
+      "LOW": {
+        "max_attenuation_pct": 25.0,
+        "arrival_minutes": 15,
+        "recovery_minutes": 20
+      },
+      "MEDIUM": {
+        "max_attenuation_pct": 50.0,
+        "arrival_minutes": 15,
+        "recovery_minutes": 25
+      },
+      "HIGH": {
+        "max_attenuation_pct": 75.0,
+        "arrival_minutes": 20,
+        "recovery_minutes": 30
+      }
+    },
+    "overlap_mode": "multiplicative"
+  }
+}

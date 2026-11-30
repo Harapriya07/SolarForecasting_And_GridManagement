@@ -1,0 +1,9 @@
+{
+  "description": "Illustrative engineering screening thresholds; not statutory compliance limits.",
+  "normal_min_pu": 0.97,
+  "normal_max_pu": 1.03,
+  "warning_min_pu": 0.95,
+  "warning_max_pu": 1.05,
+  "critical_min_pu": 0.90,
+  "critical_max_pu": 1.10
+}

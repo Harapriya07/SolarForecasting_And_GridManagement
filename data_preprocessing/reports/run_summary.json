@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "files_discovered": 4,
+  "files_processed": 3,
+  "historical_sources_processed": 2,
+  "forecast_sources_separate": 1,
+  "nwic_files_profiled_not_aligned": 1,
+  "primary_rows": 8784,
+  "separate_historical_outputs": 1,
+  "processed_outputs": [
+    "data\\processed\\bhubaneswar_weather_irradiance_features.csv",
+    "data\\processed\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_features.csv",
+    "data\\processed\\open_meteo_forecast_bhubaneswar_7days_inputs.csv"
+  ],
+  "eda_plot_count": 56
+}

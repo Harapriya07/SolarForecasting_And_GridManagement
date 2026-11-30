@@ -1,0 +1,41 @@
+{
+  "control_bus_id": "B4",
+  "curtailment_levels_pct": [
+    0.0,
+    10.0,
+    20.0,
+    30.0
+  ],
+  "battery_charge_levels_kw": [
+    0.0,
+    2.0,
+    5.0,
+    10.0
+  ],
+  "battery_discharge_levels_kw": [
+    0.0,
+    2.0,
+    5.0,
+    10.0
+  ],
+  "reactive_support_levels_kvar": [
+    -40.0,
+    -20.0,
+    -10.0,
+    0.0,
+    10.0,
+    20.0,
+    40.0
+  ],
+  "enable_combined_actions": true,
+  "combined_action_pairs": [
+    [
+      "BATTERY_CHARGING",
+      "REACTIVE_POWER_SUPPORT"
+    ],
+    [
+      "ACTIVE_POWER_CURTAILMENT",
+      "REACTIVE_POWER_SUPPORT"
+    ]
+  ]
+}

@@ -1,0 +1,1603 @@
+{
+  "sources": [
+    {
+      "source": "nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31.csv",
+      "mapped_columns": {
+        "ghi_w_m2": "ALLSKY_SFC_SW_DWN",
+        "temperature_c": "T2M",
+        "relative_humidity_pct": "RH2M",
+        "wind_speed_ms": "WS10M",
+        "precipitation_mm": "PRECTOTCORR",
+        "timestamp": "__timestamp"
+      },
+      "unit_conversions": {
+        "ghi_w_m2": {
+          "source_unit": "Wh/m2_hourly_mean_equivalent",
+          "conversion_note": "NASA hourly Wh/m\u00b2 divided by 1-hour interval; numeric value is interval-mean W/m\u00b2",
+          "standard_unit": "W/m\u00b2"
+        },
+        "temperature_c": {
+          "source_unit": "C",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "\u00b0C"
+        },
+        "relative_humidity_pct": {
+          "source_unit": "percent",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "%"
+        },
+        "wind_speed_ms": {
+          "source_unit": "m/s",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "m/s"
+        },
+        "precipitation_mm": {
+          "source_unit": "mm/hour",
+          "conversion_note": "hourly accumulation retained as mm per hour",
+          "standard_unit": "mm"
+        }
+      },
+      "timestamp_timezone_assumption": "UTC",
+      "classification": "reanalysis_model_derived",
+      "profile": {
+        "filename": "nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31.csv",
+        "relative_path": "weather/nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31.csv",
+        "rows": 8784,
+        "columns_count": 9,
+        "columns": [
+          {
+            "name": "YEAR",
+            "dtype": "int64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 1
+          },
+          {
+            "name": "MO",
+            "dtype": "int64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 12
+          },
+          {
+            "name": "DY",
+            "dtype": "int64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 31
+          },
+          {
+            "name": "HR",
+            "dtype": "int64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 24
+          },
+          {
+            "name": "ALLSKY_SFC_SW_DWN",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 4215
+          },
+          {
+            "name": "T2M",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 2549
+          },
+          {
+            "name": "RH2M",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 4744
+          },
+          {
+            "name": "WS10M",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 775
+          },
+          {
+            "name": "PRECTOTCORR",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 252
+          }
+        ],
+        "exact_duplicate_rows": 0,
+        "timestamp_column": "YEAR,MO,DY,HR",
+        "timestamp_parse_failures": 0,
+        "date_start": "2024-01-01 00:00:00+00:00",
+        "date_end": "2024-12-31 23:00:00+00:00",
+        "distinct_timestamps": 8784,
+        "timestamp_timezone": "UTC per NASA POWER file header"
+      },
+      "acquisition_metadata": {
+        "provider": "NASA Langley Research Center",
+        "source_url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=ALLSKY_SFC_SW_DWN%2CT2M%2CRH2M%2CWS10M%2CPRECTOTCORR&community=RE&longitude=85.81658&latitude=20.30126&start=20240101&end=20241231&format=CSV&time-standard=UTC",
+        "query_parameters": {
+          "parameters": "ALLSKY_SFC_SW_DWN,T2M,RH2M,WS10M,PRECTOTCORR",
+          "community": "RE",
+          "longitude": 85.81658,
+          "latitude": 20.30126,
+          "start": "20240101",
+          "end": "20241231",
+          "format": "CSV",
+          "time-standard": "UTC"
+        },
+        "retrieved_at_utc": "2026-11-28T14:47:53.982576+00:00",
+        "http_status": 200,
+        "content_type": "text/csv",
+        "bytes": 343595,
+        "sha256": "08801db2043c630ff2f918ae66ded256c48a461d541cbce520823c83600d6944",
+        "classification": "reanalysis_model_derived",
+        "raw_file": "data/raw/weather/nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31.csv",
+        "notes": "Raw hourly POWER response. Preserve returned header/metadata and verify units before analysis."
+      },
+      "acquisition_integrity": {
+        "sha256_matches": true,
+        "byte_count_matches": true,
+        "computed_sha256": "08801db2043c630ff2f918ae66ded256c48a461d541cbce520823c83600d6944",
+        "actual_bytes": 343595
+      }
+    },
+    {
+      "source": "open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31.json",
+      "mapped_columns": {
+        "timestamp": "time",
+        "ghi_w_m2": "shortwave_radiation",
+        "dhi_w_m2": "diffuse_radiation",
+        "dni_w_m2": "direct_normal_irradiance",
+        "temperature_c": "temperature_2m",
+        "relative_humidity_pct": "relative_humidity_2m",
+        "cloud_cover_pct": "cloud_cover",
+        "wind_speed_ms": "wind_speed_10m",
+        "precipitation_mm": "precipitation"
+      },
+      "unit_conversions": {
+        "ghi_w_m2": {
+          "source_unit": "W/m2",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "W/m\u00b2"
+        },
+        "dhi_w_m2": {
+          "source_unit": "W/m2",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "W/m\u00b2"
+        },
+        "dni_w_m2": {
+          "source_unit": "W/m2",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "W/m\u00b2"
+        },
+        "temperature_c": {
+          "source_unit": "C",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "\u00b0C"
+        },
+        "relative_humidity_pct": {
+          "source_unit": "percent",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "%"
+        },
+        "cloud_cover_pct": {
+          "source_unit": "percent",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "%"
+        },
+        "wind_speed_ms": {
+          "source_unit": "m/s",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "m/s"
+        },
+        "precipitation_mm": {
+          "source_unit": "mm",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "mm"
+        }
+      },
+      "timestamp_timezone_assumption": "Asia/Kolkata",
+      "classification": "reanalysis_model_derived",
+      "profile": {
+        "filename": "open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31.json",
+        "relative_path": "weather/open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31.json",
+        "rows": 8784,
+        "columns_count": 10,
+        "columns": [
+          {
+            "name": "time",
+            "dtype": "str",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 8784
+          },
+          {
+            "name": "shortwave_radiation",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 927
+          },
+          {
+            "name": "direct_radiation",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 749
+          },
+          {
+            "name": "diffuse_radiation",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 411
+          },
+          {
+            "name": "direct_normal_irradiance",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 3285
+          },
+          {
+            "name": "temperature_2m",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 275
+          },
+          {
+            "name": "relative_humidity_2m",
+            "dtype": "int64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 84
+          },
+          {
+            "name": "cloud_cover",
+            "dtype": "int64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 101
+          },
+          {
+            "name": "wind_speed_10m",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 686
+          },
+          {
+            "name": "precipitation",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 101
+          }
+        ],
+        "exact_duplicate_rows": 0,
+        "timestamp_column": "time",
+        "timestamp_parse_failures": 0,
+        "date_start": "2024-01-01 00:00:00",
+        "date_end": "2024-12-31 23:00:00",
+        "distinct_timestamps": 8784
+      },
+      "acquisition_metadata": {
+        "provider": "Open-Meteo",
+        "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=20.30126&longitude=85.81658&hourly=shortwave_radiation%2Cdirect_radiation%2Cdiffuse_radiation%2Cdirect_normal_irradiance%2Ctemperature_2m%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m%2Cprecipitation&timezone=Asia%2FKolkata&wind_speed_unit=ms&start_date=2024-01-01&end_date=2024-12-31",
+        "query_parameters": {
+          "latitude": 20.30126,
+          "longitude": 85.81658,
+          "hourly": "shortwave_radiation,direct_radiation,diffuse_radiation,direct_normal_irradiance,temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,precipitation",
+          "timezone": "Asia/Kolkata",
+          "wind_speed_unit": "ms",
+          "start_date": "2024-01-01",
+          "end_date": "2024-12-31"
+        },
+        "retrieved_at_utc": "2026-11-28T14:47:44.135555+00:00",
+        "http_status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "bytes": 523008,
+        "sha256": "72fa64841f034445c3b23ae6001f438799455e3d27485a5e5a1b8a94cf4658a8",
+        "classification": "reanalysis_model_derived",
+        "raw_file": "data/raw/weather/open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31.json",
+        "notes": "Raw hourly Open-Meteo response. Solar-radiation variables are preceding-hour means; inspect metadata and units."
+      },
+      "acquisition_integrity": {
+        "sha256_matches": true,
+        "byte_count_matches": true,
+        "computed_sha256": "72fa64841f034445c3b23ae6001f438799455e3d27485a5e5a1b8a94cf4658a8",
+        "actual_bytes": 523008
+      }
+    },
+    {
+      "source": "open_meteo_forecast_bhubaneswar_7days.json",
+      "mapped_columns": {
+        "timestamp": "time",
+        "ghi_w_m2": "shortwave_radiation",
+        "dhi_w_m2": "diffuse_radiation",
+        "dni_w_m2": "direct_normal_irradiance",
+        "temperature_c": "temperature_2m",
+        "relative_humidity_pct": "relative_humidity_2m",
+        "cloud_cover_pct": "cloud_cover",
+        "wind_speed_ms": "wind_speed_10m",
+        "precipitation_mm": "precipitation"
+      },
+      "unit_conversions": {
+        "ghi_w_m2": {
+          "source_unit": "W/m2",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "W/m\u00b2"
+        },
+        "dhi_w_m2": {
+          "source_unit": "W/m2",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "W/m\u00b2"
+        },
+        "dni_w_m2": {
+          "source_unit": "W/m2",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "W/m\u00b2"
+        },
+        "temperature_c": {
+          "source_unit": "C",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "\u00b0C"
+        },
+        "relative_humidity_pct": {
+          "source_unit": "percent",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "%"
+        },
+        "cloud_cover_pct": {
+          "source_unit": "percent",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "%"
+        },
+        "wind_speed_ms": {
+          "source_unit": "m/s",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "m/s"
+        },
+        "precipitation_mm": {
+          "source_unit": "mm",
+          "conversion_note": "no numeric conversion required",
+          "standard_unit": "mm"
+        }
+      },
+      "timestamp_timezone_assumption": "Asia/Kolkata",
+      "classification": "forecast",
+      "profile": {
+        "filename": "open_meteo_forecast_bhubaneswar_7days.json",
+        "relative_path": "weather/open_meteo_forecast_bhubaneswar_7days.json",
+        "rows": 168,
+        "columns_count": 10,
+        "columns": [
+          {
+            "name": "time",
+            "dtype": "str",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 168
+          },
+          {
+            "name": "shortwave_radiation",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 76
+          },
+          {
+            "name": "direct_radiation",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 70
+          },
+          {
+            "name": "diffuse_radiation",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 62
+          },
+          {
+            "name": "direct_normal_irradiance",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 82
+          },
+          {
+            "name": "temperature_2m",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 89
+          },
+          {
+            "name": "relative_humidity_2m",
+            "dtype": "int64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 46
+          },
+          {
+            "name": "cloud_cover",
+            "dtype": "int64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 47
+          },
+          {
+            "name": "wind_speed_10m",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 133
+          },
+          {
+            "name": "precipitation",
+            "dtype": "float64",
+            "missing_count": 0,
+            "missing_pct": 0.0,
+            "unique_values": 1
+          }
+        ],
+        "exact_duplicate_rows": 0,
+        "timestamp_column": "time",
+        "timestamp_parse_failures": 0,
+        "date_start": "2026-11-28 00:00:00",
+        "date_end": "2026-12-04 23:00:00",
+        "distinct_timestamps": 168
+      },
+      "acquisition_metadata": {
+        "provider": "Open-Meteo",
+        "source_url": "https://api.open-meteo.com/v1/forecast?latitude=20.30126&longitude=85.81658&hourly=shortwave_radiation%2Cdirect_radiation%2Cdiffuse_radiation%2Cdirect_normal_irradiance%2Ctemperature_2m%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m%2Cprecipitation&timezone=Asia%2FKolkata&wind_speed_unit=ms&forecast_days=7",
+        "query_parameters": {
+          "latitude": 20.30126,
+          "longitude": 85.81658,
+          "hourly": "shortwave_radiation,direct_radiation,diffuse_radiation,direct_normal_irradiance,temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,precipitation",
+          "timezone": "Asia/Kolkata",
+          "wind_speed_unit": "ms",
+          "forecast_days": 7
+        },
+        "retrieved_at_utc": "2026-11-28T14:47:45.193618+00:00",
+        "http_status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "bytes": 10521,
+        "sha256": "fd3f8d21350f2b8cd160d98305d0bf04e0eb4b1d891913471cc7bdf262b684c1",
+        "classification": "forecast",
+        "raw_file": "data/raw/weather/open_meteo_forecast_bhubaneswar_7days.json",
+        "notes": "Raw hourly Open-Meteo response. Solar-radiation variables are preceding-hour means; inspect metadata and units."
+      },
+      "acquisition_integrity": {
+        "sha256_matches": true,
+        "byte_count_matches": true,
+        "computed_sha256": "fd3f8d21350f2b8cd160d98305d0bf04e0eb4b1d891913471cc7bdf262b684c1",
+        "actual_bytes": 10521
+      }
+    }
+  ],
+  "nwic_profile": [
+    {
+      "source": "solar_rediation_tel_hr_odisha_od_2021_2025.csv",
+      "status": "profiled_not_aligned_timezone_unverified",
+      "rows": 414736,
+      "columns": [
+        "SlNo",
+        "Station",
+        "Agency",
+        "State LGD Code",
+        "State",
+        "District LGD Code",
+        "District",
+        "Tehsil",
+        "Block",
+        "Village",
+        "River",
+        "Basin",
+        "Tributary",
+        "Subtributary",
+        "SubSubtributary",
+        "Local River",
+        "Latitude",
+        "Longitude",
+        "Data Acquisition Time",
+        "Solar Radiation (Watt/m2)"
+      ],
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "duplicate_station_timestamp_rows": 185990,
+      "station_timestamp_duplicate_groups": 92995,
+      "duplicate_groups_same_radiation_value": 92392,
+      "duplicate_groups_conflicting_radiation_values": 603,
+      "duplicate_rows_ignoring_serial_number": 92392,
+      "timestamp_parse_failures": 0,
+      "native_timestamp_start": "2023-02-19 17:00:00",
+      "native_timestamp_end": "2025-12-31 23:00:00",
+      "timestamp_timezone": "Not stated in supplied metadata; left naive and excluded from UTC alignment",
+      "sampling_note": "Mixed/irregular station cadence; duplicate station-time keys present; inspect per station before use",
+      "station_count": 27,
+      "district_count": 18,
+      "radiation_column": "Solar Radiation (Watt/m2)",
+      "radiation_min": 0.0,
+      "radiation_max": 1188.0,
+      "radiation_mean": 130.7015619574862,
+      "negative_readings": 0,
+      "readings_above_1600": 0,
+      "khordha_station_candidates": [
+        {
+          "Station": "Malaguni Bridge/ Mandakini Barrage",
+          "Latitude": 20.025355,
+          "Longitude": 85.521241,
+          "approx_distance_km_from_weather_query_point": 43.52
+        }
+      ],
+      "use_decision": "Regional telemetry context only; not treated as Bhubaneswar urban-cluster GHI or merged because timestamp timezone and measurement geometry/definition are unverified.",
+      "acquisition": {
+        "sidecar_found": true,
+        "metadata": {
+          "provider": "National Water Informatics Centre / Odisha data producer",
+          "source_url": "https://nwdp.nwic.gov.in/en/dataset/cb84cd7d-e6fb-47bb-b827-c120178d9097/resource/568a4313-f449-4147-ac5d-8b2a2d76eb81/download/solar_rediation_tel_hr_odisha_od_2021_2025.csv",
+          "query_parameters": {},
+          "retrieved_at_utc": "2026-11-28T14:48:10.406360+00:00",
+          "http_status": 200,
+          "content_type": "text/csv",
+          "bytes": 46178890,
+          "sha256": "c2099a8580f8465958897b68bba9501e9b55f542c1503e176671e73b44d6638a",
+          "classification": "telemetry_as_described_by_provider",
+          "raw_file": "data/raw/irradiance/solar_rediation_tel_hr_odisha_od_2021_2025.csv",
+          "notes": "Provider describes hourly Odisha solar-radiation telemetry. Exact field meaning, units, stations and coverage must be inspected from this raw CSV."
+        },
+        "integrity": {
+          "sha256_matches": true,
+          "byte_count_matches": true,
+          "computed_sha256": "c2099a8580f8465958897b68bba9501e9b55f542c1503e176671e73b44d6638a",
+          "actual_bytes": 46178890
+        }
+      }
+    }
+  ],
+  "quality": [
+    {
+      "source": "nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31.csv",
+      "validation": {
+        "rows": 8784,
+        "null_timestamps": 0,
+        "duplicate_timestamps": 0,
+        "non_monotonic": false,
+        "sampling": {
+          "median_interval": "0 days 01:00:00",
+          "minimum_interval": "0 days 01:00:00",
+          "maximum_interval": "0 days 01:00:00",
+          "irregular_intervals": 0,
+          "most_common_interval": "0 days 01:00:00"
+        },
+        "variables": {
+          "ghi_w_m2": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.0,
+            "max": 992.15
+          },
+          "temperature_c": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 8.58,
+            "max": 46.2
+          },
+          "relative_humidity_pct": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 10.67,
+            "max": 100.0
+          },
+          "wind_speed_ms": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.04,
+            "max": 9.64
+          },
+          "precipitation_mm": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.0,
+            "max": 13.1
+          }
+        }
+      },
+      "missingness": {
+        "timestamp_source": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "timestamp_utc": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "timestamp_local": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "ghi_w_m2": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "temperature_c": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "relative_humidity_pct": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "wind_speed_ms": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "precipitation_mm": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "source_file": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "data_classification": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "source_row_number": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "ghi_w_m2_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "ghi_w_m2_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "ghi_w_m2_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "temperature_c_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "temperature_c_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "temperature_c_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "relative_humidity_pct_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "relative_humidity_pct_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "relative_humidity_pct_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "wind_speed_ms_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "wind_speed_ms_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "wind_speed_ms_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "precipitation_mm_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "precipitation_mm_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "precipitation_mm_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "source": "open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31.json",
+      "validation": {
+        "rows": 8784,
+        "null_timestamps": 0,
+        "duplicate_timestamps": 0,
+        "non_monotonic": false,
+        "sampling": {
+          "median_interval": "0 days 01:00:00",
+          "minimum_interval": "0 days 01:00:00",
+          "maximum_interval": "0 days 01:00:00",
+          "irregular_intervals": 0,
+          "most_common_interval": "0 days 01:00:00"
+        },
+        "variables": {
+          "ghi_w_m2": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.0,
+            "max": 973.0
+          },
+          "dhi_w_m2": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.0,
+            "max": 442.0
+          },
+          "dni_w_m2": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.0,
+            "max": 823.8
+          },
+          "temperature_c": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 13.6,
+            "max": 41.4
+          },
+          "relative_humidity_pct": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": "17",
+            "max": "100"
+          },
+          "cloud_cover_pct": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": "0",
+            "max": "100"
+          },
+          "wind_speed_ms": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.0,
+            "max": 9.48
+          },
+          "precipitation_mm": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.0,
+            "max": 15.3
+          }
+        }
+      },
+      "missingness": {
+        "timestamp_source": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "timestamp_utc": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "timestamp_local": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "ghi_w_m2": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "dhi_w_m2": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "dni_w_m2": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "temperature_c": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "relative_humidity_pct": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "cloud_cover_pct": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "wind_speed_ms": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "precipitation_mm": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "source_file": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "data_classification": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "source_row_number": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "ghi_w_m2_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "ghi_w_m2_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "ghi_w_m2_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "dhi_w_m2_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "dhi_w_m2_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "dhi_w_m2_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "dni_w_m2_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "dni_w_m2_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "dni_w_m2_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "temperature_c_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "temperature_c_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "temperature_c_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "relative_humidity_pct_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "relative_humidity_pct_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "relative_humidity_pct_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "cloud_cover_pct_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "cloud_cover_pct_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "cloud_cover_pct_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "wind_speed_ms_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "wind_speed_ms_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "wind_speed_ms_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "precipitation_mm_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "precipitation_mm_original_invalid": {
+          "count": 8784,
+          "pct": 100.0
+        },
+        "precipitation_mm_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "source": "open_meteo_forecast_bhubaneswar_7days.json",
+      "validation": {
+        "rows": 168,
+        "null_timestamps": 0,
+        "duplicate_timestamps": 0,
+        "non_monotonic": false,
+        "sampling": {
+          "median_interval": "0 days 01:00:00",
+          "minimum_interval": "0 days 01:00:00",
+          "maximum_interval": "0 days 01:00:00",
+          "irregular_intervals": 0,
+          "most_common_interval": "0 days 01:00:00"
+        },
+        "variables": {
+          "ghi_w_m2": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.0,
+            "max": 698.0
+          },
+          "dhi_w_m2": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.0,
+            "max": 260.0
+          },
+          "dni_w_m2": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.0,
+            "max": 682.4
+          },
+          "temperature_c": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 16.1,
+            "max": 28.1
+          },
+          "relative_humidity_pct": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": "48",
+            "max": "97"
+          },
+          "cloud_cover_pct": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": "0",
+            "max": "100"
+          },
+          "wind_speed_ms": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.1,
+            "max": 3.69
+          },
+          "precipitation_mm": {
+            "missing": 0,
+            "below_range": 0,
+            "above_range": 0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "missingness": {
+        "timestamp_source": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "timestamp_utc": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "timestamp_local": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "ghi_w_m2": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "dhi_w_m2": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "dni_w_m2": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "temperature_c": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "relative_humidity_pct": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "cloud_cover_pct": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "wind_speed_ms": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "precipitation_mm": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "source_file": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "data_classification": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "source_row_number": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "forecast_retrieved_at_utc": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "is_future_at_retrieval": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "ghi_w_m2_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "ghi_w_m2_original_invalid": {
+          "count": 168,
+          "pct": 100.0
+        },
+        "ghi_w_m2_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "dhi_w_m2_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "dhi_w_m2_original_invalid": {
+          "count": 168,
+          "pct": 100.0
+        },
+        "dhi_w_m2_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "dni_w_m2_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "dni_w_m2_original_invalid": {
+          "count": 168,
+          "pct": 100.0
+        },
+        "dni_w_m2_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "temperature_c_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "temperature_c_original_invalid": {
+          "count": 168,
+          "pct": 100.0
+        },
+        "temperature_c_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "relative_humidity_pct_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "relative_humidity_pct_original_invalid": {
+          "count": 168,
+          "pct": 100.0
+        },
+        "relative_humidity_pct_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "cloud_cover_pct_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "cloud_cover_pct_original_invalid": {
+          "count": 168,
+          "pct": 100.0
+        },
+        "cloud_cover_pct_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "wind_speed_ms_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "wind_speed_ms_original_invalid": {
+          "count": 168,
+          "pct": 100.0
+        },
+        "wind_speed_ms_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "precipitation_mm_physical_range_flag": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "precipitation_mm_original_invalid": {
+          "count": 168,
+          "pct": 100.0
+        },
+        "precipitation_mm_statistical_outlier_flag": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    }
+  ],
+  "alignment": {
+    "sources": [
+      "nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31",
+      "open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31"
+    ],
+    "coverage_overlap_start": "2024-01-01 00:00:00+00:00",
+    "coverage_overlap_end": "2024-12-31 17:30:00+00:00",
+    "overlap_exists": true,
+    "exact_common_timestamp_count": 0,
+    "exact_timestamp_overlap": false,
+    "alignment": "outer join on exact UTC timestamp; no interpolation or forced resampling",
+    "rows": 17568,
+    "alignment_decision": "No exact common UTC timestamps across historical providers; no cross-provider merge performed. Open-Meteo archive selected as the primary feature table because it provides the complete requested weather/irradiance variable set. Other provider data retained separately.",
+    "primary_source": "open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31",
+    "separate_sources": [
+      "nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31"
+    ],
+    "primary_alignment": {
+      "sources": [
+        "open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31"
+      ],
+      "coverage_overlap_start": "2023-12-31 18:30:00+00:00",
+      "coverage_overlap_end": "2024-12-31 17:30:00+00:00",
+      "overlap_exists": true,
+      "exact_common_timestamp_count": 0,
+      "exact_timestamp_overlap": false,
+      "alignment": "outer join on exact UTC timestamp; no interpolation or forced resampling",
+      "rows": 8784
+    }
+  },
+  "cleaning": [
+    {
+      "source": "nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31.csv",
+      "input_rows": 8784,
+      "exact_duplicate_rows_removed": 0,
+      "conflicting_duplicate_timestamp_rows_excluded": 0,
+      "rows_with_invalid_timestamp_removed": 0,
+      "output_rows": 8784,
+      "policy": "Exact duplicates removed; conflicting timestamp rows excluded rather than selecting an arbitrary value.",
+      "missing_treatment": {
+        "method": "no_imputation",
+        "nulls_preserved": 0,
+        "reason": "Avoid fabricated weather/irradiance values and unsupported long-gap interpolation."
+      }
+    },
+    {
+      "source": "open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31.json",
+      "input_rows": 8784,
+      "exact_duplicate_rows_removed": 0,
+      "conflicting_duplicate_timestamp_rows_excluded": 0,
+      "rows_with_invalid_timestamp_removed": 0,
+      "output_rows": 8784,
+      "policy": "Exact duplicates removed; conflicting timestamp rows excluded rather than selecting an arbitrary value.",
+      "missing_treatment": {
+        "method": "no_imputation",
+        "nulls_preserved": 0,
+        "reason": "Avoid fabricated weather/irradiance values and unsupported long-gap interpolation."
+      }
+    },
+    {
+      "source": "open_meteo_forecast_bhubaneswar_7days.json",
+      "input_rows": 168,
+      "exact_duplicate_rows_removed": 0,
+      "conflicting_duplicate_timestamp_rows_excluded": 0,
+      "rows_with_invalid_timestamp_removed": 0,
+      "output_rows": 168,
+      "policy": "Exact duplicates removed; conflicting timestamp rows excluded rather than selecting an arbitrary value.",
+      "missing_treatment": {
+        "method": "no_imputation",
+        "nulls_preserved": 0,
+        "reason": "Avoid fabricated weather/irradiance values and unsupported long-gap interpolation."
+      }
+    }
+  ],
+  "outliers": [
+    {
+      "source": "nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31.csv",
+      "ghi_w_m2": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          1600
+        ]
+      },
+      "temperature_c": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          -30,
+          65
+        ]
+      },
+      "relative_humidity_pct": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          100
+        ]
+      },
+      "wind_speed_ms": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 6,
+        "accepted_range": [
+          0,
+          75
+        ]
+      },
+      "precipitation_mm": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 630,
+        "accepted_range": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "source": "open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31.json",
+      "ghi_w_m2": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          1600
+        ]
+      },
+      "dhi_w_m2": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          1600
+        ]
+      },
+      "dni_w_m2": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          1600
+        ]
+      },
+      "temperature_c": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          -30,
+          65
+        ]
+      },
+      "relative_humidity_pct": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          100
+        ]
+      },
+      "cloud_cover_pct": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          100
+        ]
+      },
+      "wind_speed_ms": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          75
+        ]
+      },
+      "precipitation_mm": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 1818,
+        "accepted_range": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "source": "open_meteo_forecast_bhubaneswar_7days.json",
+      "ghi_w_m2": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          1600
+        ]
+      },
+      "dhi_w_m2": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          1600
+        ]
+      },
+      "dni_w_m2": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          1600
+        ]
+      },
+      "temperature_c": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          -30,
+          65
+        ]
+      },
+      "relative_humidity_pct": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          100
+        ]
+      },
+      "cloud_cover_pct": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          100
+        ]
+      },
+      "wind_speed_ms": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          75
+        ]
+      },
+      "precipitation_mm": {
+        "physical_range_violations": 0,
+        "statistical_outliers_flagged_not_removed": 0,
+        "accepted_range": [
+          0,
+          1000
+        ]
+      }
+    }
+  ],
+  "eda": {
+    "rows": 8784,
+    "variables_found": [
+      "ghi_w_m2",
+      "dhi_w_m2",
+      "dni_w_m2",
+      "temperature_c",
+      "relative_humidity_pct",
+      "cloud_cover_pct",
+      "wind_speed_ms",
+      "precipitation_mm"
+    ],
+    "plots_created": [
+      "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_distribution.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_hourly_profile.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_daily_pattern.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_monthly_pattern.png",
+      "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dhi_w_m2_distribution.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dhi_w_m2_hourly_profile.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dhi_w_m2_daily_pattern.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dhi_w_m2_monthly_pattern.png",
+      "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dni_w_m2_distribution.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dni_w_m2_hourly_profile.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dni_w_m2_daily_pattern.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dni_w_m2_monthly_pattern.png",
+      "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_temperature_c_distribution.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_temperature_c_hourly_profile.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_temperature_c_daily_pattern.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_temperature_c_monthly_pattern.png",
+      "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_distribution.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_hourly_profile.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_daily_pattern.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_monthly_pattern.png",
+      "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_cloud_cover_pct_distribution.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_cloud_cover_pct_hourly_profile.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_cloud_cover_pct_daily_pattern.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_cloud_cover_pct_monthly_pattern.png",
+      "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_distribution.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_hourly_profile.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_daily_pattern.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_monthly_pattern.png",
+      "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_distribution.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_hourly_profile.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_daily_pattern.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_monthly_pattern.png",
+      "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_missingness_by_variable.png",
+      "visualizations\\correlations\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_correlation_matrix.png",
+      "visualizations\\distributions\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_distribution.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_hourly_profile.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_daily_pattern.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_monthly_pattern.png",
+      "visualizations\\distributions\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_temperature_c_distribution.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_temperature_c_hourly_profile.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_temperature_c_daily_pattern.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_temperature_c_monthly_pattern.png",
+      "visualizations\\distributions\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_distribution.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_hourly_profile.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_daily_pattern.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_monthly_pattern.png",
+      "visualizations\\distributions\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_distribution.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_hourly_profile.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_daily_pattern.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_monthly_pattern.png",
+      "visualizations\\distributions\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_distribution.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_hourly_profile.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_daily_pattern.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_monthly_pattern.png",
+      "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_missingness_by_variable.png",
+      "visualizations\\correlations\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_correlation_matrix.png"
+    ],
+    "source_results": [
+      {
+        "rows": 8784,
+        "plots_created": [
+          "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_distribution.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_hourly_profile.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_daily_pattern.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_monthly_pattern.png",
+          "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dhi_w_m2_distribution.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dhi_w_m2_hourly_profile.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dhi_w_m2_daily_pattern.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dhi_w_m2_monthly_pattern.png",
+          "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dni_w_m2_distribution.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dni_w_m2_hourly_profile.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dni_w_m2_daily_pattern.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_dni_w_m2_monthly_pattern.png",
+          "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_temperature_c_distribution.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_temperature_c_hourly_profile.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_temperature_c_daily_pattern.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_temperature_c_monthly_pattern.png",
+          "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_distribution.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_hourly_profile.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_daily_pattern.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_monthly_pattern.png",
+          "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_cloud_cover_pct_distribution.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_cloud_cover_pct_hourly_profile.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_cloud_cover_pct_daily_pattern.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_cloud_cover_pct_monthly_pattern.png",
+          "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_distribution.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_hourly_profile.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_daily_pattern.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_monthly_pattern.png",
+          "visualizations\\distributions\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_distribution.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_hourly_profile.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_daily_pattern.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_monthly_pattern.png",
+          "visualizations\\temporal_analysis\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_missingness_by_variable.png",
+          "visualizations\\correlations\\open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31_correlation_matrix.png"
+        ],
+        "variables_found": [
+          "ghi_w_m2",
+          "dhi_w_m2",
+          "dni_w_m2",
+          "temperature_c",
+          "relative_humidity_pct",
+          "cloud_cover_pct",
+          "wind_speed_ms",
+          "precipitation_mm"
+        ],
+        "source": "open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31"
+      },
+      {
+        "rows": 8784,
+        "plots_created": [
+          "visualizations\\distributions\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_distribution.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_hourly_profile.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_daily_pattern.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_ghi_w_m2_monthly_pattern.png",
+          "visualizations\\distributions\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_temperature_c_distribution.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_temperature_c_hourly_profile.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_temperature_c_daily_pattern.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_temperature_c_monthly_pattern.png",
+          "visualizations\\distributions\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_distribution.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_hourly_profile.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_daily_pattern.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_relative_humidity_pct_monthly_pattern.png",
+          "visualizations\\distributions\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_distribution.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_hourly_profile.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_daily_pattern.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_wind_speed_ms_monthly_pattern.png",
+          "visualizations\\distributions\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_distribution.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_hourly_profile.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_daily_pattern.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_precipitation_mm_monthly_pattern.png",
+          "visualizations\\temporal_analysis\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_missingness_by_variable.png",
+          "visualizations\\correlations\\nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31_correlation_matrix.png"
+        ],
+        "variables_found": [
+          "ghi_w_m2",
+          "temperature_c",
+          "relative_humidity_pct",
+          "wind_speed_ms",
+          "precipitation_mm"
+        ],
+        "source": "nasa_power_hourly_bhubaneswar_2024-01-01_2024-12-31"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "phase09_output_dir": "../phase_09_cloud_transient_simulation/data/output",
+  "phase10_output_dir": "../phase_10_voltage_risk_estimation/data/output",
+  "phase10_network_config": "../phase_10_voltage_risk_estimation/config/network_config.json",
+  "phase10_voltage_thresholds": "../phase_10_voltage_risk_estimation/config/voltage_thresholds.json",
+  "timezone": "Asia/Kolkata",
+  "resolution_minutes": 5,
+  "decision_scope": "all_phase10_voltage_records",
+  "strict_input_validation": true,
+  "cloud_drop_threshold_pct": 15.0,
+  "high_export_threshold_kw": 0.0,
+  "high_import_threshold_kw": 20.0,
+  "voltage_warning_margin_pu": 0.0,
+  "battery_initial_soc_policy": "configured_once_per_feeder_scenario",
+  "random_seed": 20261130,
+  "source_voltage_pu": 1.0,
+  "load_power_factor": 0.95,
+  "pv_power_factor": 1.0
+}

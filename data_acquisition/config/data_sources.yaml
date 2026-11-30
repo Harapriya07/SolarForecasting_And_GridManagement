@@ -1,0 +1,147 @@
+project:
+  name: TX-ELE-02
+  phase: phase_01_data_acquisition
+  timezone_display: Asia/Kolkata
+  persistence_timezone: UTC
+  classification_policy:
+    observed: Ground/station measurement only when source explicitly identifies it as measured.
+    forecast: Numerical weather prediction output for future valid times.
+    reanalysis: Retrospective model/data-assimilation product; not a direct local observation.
+    telemetry: Source-described telemetry measurement; station and variable metadata must be verified.
+    assumed: Explicit project configuration assumption.
+    synthetic: Generated scenario data; never claim as measured.
+
+# Representative map points only. These are not surveyed boundaries or verified PV inventories.
+# Coordinates are approximate neighbourhood reference points from the sources cited below.
+clusters:
+  - slug: patia
+    name: Patia
+    latitude: 20.3500
+    longitude: 85.8180
+    coordinate_source: https://geolocale.io/en/india/bhubaneswar/patia
+    coordinate_status: approximate_reference_point
+  - slug: chandrasekharpur
+    name: Chandrasekharpur
+    latitude: 20.3200
+    longitude: 85.8180
+    coordinate_source: https://geolocale.io/en/india/bhubaneswar/chandrasekharpur
+    coordinate_status: approximate_reference_point
+  - slug: nayapalli
+    name: Nayapalli
+    latitude: 20.2832
+    longitude: 85.8187
+    coordinate_source: https://geolocale.io/en/india/bhubaneswar/nayapalli
+    coordinate_status: approximate_reference_point
+  - slug: khandagiri
+    name: Khandagiri
+    latitude: 20.2661
+    longitude: 85.7832
+    coordinate_source: https://geolocale.io/en/india/bhubaneswar/khandagiri
+    coordinate_status: approximate_reference_point
+  - slug: saheed_nagar
+    name: Saheed Nagar
+    latitude: 20.2870
+    longitude: 85.8450
+    coordinate_source: https://geolocale.io/en/india/bhubaneswar/saheed-nagar
+    coordinate_status: approximate_reference_point
+
+# Derived arithmetic centroid of the five approximate markers above.
+# This is a query point only, not an official city-centre coordinate or cluster boundary.
+weather_query_point:
+  name: Bhubaneswar five-pilot-marker centroid
+  latitude: 20.30126
+  longitude: 85.81658
+  derivation: arithmetic_mean_of_five_approximate_cluster_markers
+  status: derived_representative_query_point
+
+sources:
+  nasa_power:
+    enabled: true
+    provider: NASA Langley Research Center
+    endpoint: https://power.larc.nasa.gov/api/temporal/hourly/point
+    format: CSV
+    community: RE
+    time_standard: UTC
+    classification: reanalysis_model_derived
+    parameters:
+      - ALLSKY_SFC_SW_DWN
+      - T2M
+      - RH2M
+      - WS10M
+      - PRECTOTCORR
+    parameter_units: Preserve units from NASA POWER response metadata; verify before using.
+    note: Hourly gridded model-derived series; not local station observations.
+
+  open_meteo_archive:
+    enabled: true
+    provider: Open-Meteo
+    endpoint: https://archive-api.open-meteo.com/v1/archive
+    classification: reanalysis_model_derived
+    timezone: Asia/Kolkata
+    wind_speed_unit: ms
+    hourly_variables:
+      - shortwave_radiation
+      - direct_radiation
+      - diffuse_radiation
+      - direct_normal_irradiance
+      - temperature_2m
+      - relative_humidity_2m
+      - cloud_cover
+      - wind_speed_10m
+      - precipitation
+
+  open_meteo_forecast:
+    enabled: true
+    provider: Open-Meteo
+    endpoint: https://api.open-meteo.com/v1/forecast
+    classification: forecast
+    forecast_days: 7
+    timezone: Asia/Kolkata
+    wind_speed_unit: ms
+    hourly_variables:
+      - shortwave_radiation
+      - direct_radiation
+      - diffuse_radiation
+      - direct_normal_irradiance
+      - temperature_2m
+      - relative_humidity_2m
+      - cloud_cover
+      - wind_speed_10m
+      - precipitation
+
+  nwic_odisha_telemetry_2021_2025:
+    enabled: true
+    provider: National Water Informatics Centre / Odisha data producer
+    landing_page: https://nwdp.nwic.gov.in/en/dataset/solar-radiation-telemetry-hourly-odisha
+    download_url: https://nwdp.nwic.gov.in/en/dataset/cb84cd7d-e6fb-47bb-b827-c120178d9097/resource/568a4313-f449-4147-ac5d-8b2a2d76eb81/download/solar_rediation_tel_hr_odisha_od_2021_2025.csv
+    format: CSV
+    classification: telemetry_as_described_by_provider
+    variables: Unknown until CSV schema is inspected.
+    units: Unknown until CSV schema/metadata is inspected.
+    temporal_coverage: 2021-2025 resource label; exact records must be inspected.
+    station_geography: Unknown until CSV is downloaded and station metadata is inspected.
+    license_label: Other (Open), as shown on resource metadata page.
+
+  nwic_odisha_telemetry_2026_2030:
+    enabled: false
+    provider: National Water Informatics Centre / Odisha data producer
+    landing_page: https://nwdp.nwic.gov.in/en/dataset/solar-radiation-telemetry-hourly-odisha
+    download_url: https://nwdp.nwic.gov.in/en/dataset/cb84cd7d-e6fb-47bb-b827-c120178d9097/resource/af06052b-83be-4a16-827c-9904affca62c/download/solar_rediation_tel_hr_odisha_od_2026_2030.csv
+    format: CSV
+    classification: telemetry_resource_future_period_label
+    note: Not included in default historical acquisition; inspect if required.
+
+manual_sources:
+  imd:
+    url: https://dsp.imdpune.gov.in/
+    access: Registration/enrolment and request workflow; data availability and charges depend on station, variable and period.
+    hourly_solar: Global, direct and diffuse radiation are listed for selected IMD stations.
+  mosdac:
+    url: https://www.mosdac.gov.in/
+    access: Anonymous access limited to open data; registration/approval for broader data; some in-situ products require formal order/agreement.
+  vedas:
+    url: https://vedas.sac.gov.in/
+    access: Public visualization/services; no verified Bhubaneswar hourly solar irradiance download endpoint in this research.
+  niti_iced:
+    url: https://iced.niti.gov.in/energy/fuel-sources/solar/irradiance/
+    access: Interactive daily/monthly irradiance dashboard with XLS export; not verified as an hourly API.

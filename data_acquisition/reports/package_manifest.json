@@ -1,0 +1,24 @@
+{
+  "package": "TX-ELE-02 Phase 01 Data Acquisition",
+  "files_created": [
+    ".env.example",
+    "README.md",
+    "config/data_sources.yaml",
+    "data/raw/metadata/research_access_check.json",
+    "reports/data_availability.md",
+    "reports/data_quality_report.md",
+    "reports/data_sources.md",
+    "reports/limitations.md",
+    "requirements.txt",
+    "scripts/__init__.py",
+    "scripts/common.py",
+    "scripts/download_irradiance.py",
+    "scripts/download_nasa_power.py",
+    "scripts/download_open_meteo.py",
+    "scripts/main.py",
+    "scripts/validate_downloads.py",
+    "tests/test_data_acquisition.py"
+  ],
+  "raw_data_files_included": 0,
+  "notes": "All generated files are inside phase_01_data_acquisition."
+}

@@ -1,0 +1,6 @@
+# Prototype analysis thresholds; these are NOT official grid standards.
+ramp_rate_threshold_kw_per_hour: 0.50
+sudden_change_threshold_kw: 0.75
+large_absolute_ramp_threshold_kw_per_hour: 0.75
+classification_tolerance_kw: 0.000001
+expected_interval_hours: 1.0

@@ -1,0 +1,60 @@
+{
+  "events": [
+    {
+      "event_id": "CE-FDR01-LOW-01",
+      "feeder_id": "FDR-01",
+      "start_time": "10:00",
+      "duration_minutes": 60,
+      "intensity": "LOW",
+      "seed": 101
+    },
+    {
+      "event_id": "CE-FDR01-MED-01",
+      "feeder_id": "FDR-01",
+      "start_time": "14:00",
+      "duration_minutes": 75,
+      "intensity": "MEDIUM",
+      "seed": 102
+    },
+    {
+      "event_id": "CE-FDR02-HIGH-01",
+      "feeder_id": "FDR-02",
+      "start_time": "11:00",
+      "duration_minutes": 90,
+      "intensity": "HIGH",
+      "seed": 201
+    },
+    {
+      "event_id": "CE-FDR03-MED-01",
+      "feeder_id": "FDR-03",
+      "start_time": "13:00",
+      "duration_minutes": 60,
+      "intensity": "MEDIUM",
+      "seed": 301
+    },
+    {
+      "event_id": "CE-FDR04-LOW-01",
+      "feeder_id": "FDR-04",
+      "start_time": "09:30",
+      "duration_minutes": 45,
+      "intensity": "LOW",
+      "seed": 401
+    },
+    {
+      "event_id": "CE-FDR04-HIGH-01",
+      "feeder_id": "FDR-04",
+      "start_time": "15:00",
+      "duration_minutes": 90,
+      "intensity": "HIGH",
+      "seed": 402
+    },
+    {
+      "event_id": "CE-FDR05-MED-01",
+      "feeder_id": "FDR-05",
+      "start_time": "12:30",
+      "duration_minutes": 75,
+      "intensity": "MEDIUM",
+      "seed": 501
+    }
+  ]
+}

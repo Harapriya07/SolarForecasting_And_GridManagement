@@ -1,0 +1,21 @@
+{
+  "provider": "Open-Meteo",
+  "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=20.30126&longitude=85.81658&hourly=shortwave_radiation%2Cdirect_radiation%2Cdiffuse_radiation%2Cdirect_normal_irradiance%2Ctemperature_2m%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m%2Cprecipitation&timezone=Asia%2FKolkata&wind_speed_unit=ms&start_date=2024-01-01&end_date=2024-12-31",
+  "query_parameters": {
+    "latitude": 20.30126,
+    "longitude": 85.81658,
+    "hourly": "shortwave_radiation,direct_radiation,diffuse_radiation,direct_normal_irradiance,temperature_2m,relative_humidity_2m,cloud_cover,wind_speed_10m,precipitation",
+    "timezone": "Asia/Kolkata",
+    "wind_speed_unit": "ms",
+    "start_date": "2024-01-01",
+    "end_date": "2024-12-31"
+  },
+  "retrieved_at_utc": "2026-11-28T14:47:44.135555+00:00",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 523008,
+  "sha256": "72fa64841f034445c3b23ae6001f438799455e3d27485a5e5a1b8a94cf4658a8",
+  "classification": "reanalysis_model_derived",
+  "raw_file": "data/raw/weather/open_meteo_archive_bhubaneswar_2024-01-01_2024-12-31.json",
+  "notes": "Raw hourly Open-Meteo response. Solar-radiation variables are preceding-hour means; inspect metadata and units."
+}
